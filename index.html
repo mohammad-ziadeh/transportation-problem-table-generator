@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="body">
+    <div class="size-inputs-container">
+
+        <div>
+            <label for="rows">Number of rows: </label>
+            <input class="size-input" id="rows" type="text">
+        </div>
+        <span>*</span>
+        <div>
+            <label for="cols">Number of columns: </label>
+            <input class="size-input" id="cols" type="text">
+        </div>
+        <button onclick="generateMatrix()">
+            generate
+        </button>
+
+    </div>
+
+    <table class="table" id="table"></table>
+    <button onclick="downloadTable()" style="margin-top: 100px;">Download</button>
+    <span id="status"></span>
+</body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+
+<script>
+    async function renderTableBlob() {
+        const tableNode = document.getElementById("table");
+        if (!tableNode || tableNode.rows.length === 0) return null;
+
+        return await htmlToImage.toBlob(tableNode, {
+            pixelRatio: 4,
+            backgroundColor: "#ffffff",
+            style: {
+                margin: "0"
+            }
+        });
+    }
+    async function downloadTable() {
+        const blob = await renderTableBlob();
+        if (!blob) return;
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = "transportation-problem-matrix.png";
+        link.href = url;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+<script src="script.js"></script>
+
+</html>

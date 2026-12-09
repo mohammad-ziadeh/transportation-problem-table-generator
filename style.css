@@ -3,6 +3,12 @@
     justify-content: center;
 }
 
+.github-link{
+    position: absolute;
+    top: 10;
+    right: 10px;
+}
+
 .size-inputs-container {
     margin-top: 70px;
     margin-bottom: 70px;

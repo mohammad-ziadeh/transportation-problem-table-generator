@@ -12,6 +12,7 @@ function createTableInput() {
 
 function createMatrix() {
     table.innerHTML = "";
+    document.getElementById("usage-note").hidden = false;
 
     const rows = Number(number_of_rows_input.value);
     const cols = Number(number_of_columns_input.value);

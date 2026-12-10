@@ -4,10 +4,28 @@
     font-family: system-ui, sans-serif;
 }
 
-.github-link{
+.github-link {
     position: absolute;
     top: 10;
     right: 10px;
+}
+
+.usage-note {
+    margin: 0 auto 24px auto;
+    padding: 10px 18px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #5BC0BE;
+    border-radius: 6px;
+    color: #334155;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.usage-note strong {
+    color: #0B132B;
 }
 
 /*
@@ -77,6 +95,7 @@
 .create-btn:hover {
     background-color: #48a9a6;
 }
+
 /*
     # end style for the rows X cols inputs and button
 */
@@ -200,15 +219,3 @@
 .demand-bottom-cells {
     text-align: center;
 }
-
-
-
-
-
-
-
-
-
-
-
-

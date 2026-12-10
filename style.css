@@ -1,6 +1,7 @@
 .body {
     display: grid;
     justify-content: center;
+    font-family: system-ui, sans-serif;
 }
 
 .github-link{
@@ -9,24 +10,130 @@
     right: 10px;
 }
 
+/*
+    # start style for the rows X cols inputs and button
+*/
 .size-inputs-container {
-    margin-top: 70px;
-    margin-bottom: 70px;
+    margin: 50px 0;
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 20px;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.size-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0B132B;
+    letter-spacing: 0.3px;
 }
 
 .size-input {
-    display: flex;
+    width: 140px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 16px;
+    color: #0B132B;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.size-input:focus {
+    outline: none;
+    border-color: #5BC0BE;
+    box-shadow: 0 0 0 3px rgba(91, 192, 190, 0.25);
+}
+
+.multiply-symbol {
+    font-size: 20px;
+    font-weight: bold;
+    color: #64748b;
+    padding-bottom: 8px;
+}
+
+.create-btn {
+    margin-left: 20px;
+    height: 40px;
+    padding: 0 24px;
+    background-color: #5BC0BE;
+    border: 2px solid #0B132B;
+    border-radius: 8px;
+    color: #0B132B;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.create-btn:hover {
+    background-color: #48a9a6;
+}
+/*
+    # end style for the rows X cols inputs and button
+*/
+
+
+/*
+    # download btn
+*/
+.download-btn {
+    margin-top: 32px;
+    justify-self: center;
+    height: 40px;
+    padding: 0 24px;
+    background-color: #ffffff;
+    border: 2px solid #0B132B;
+    border-radius: 8px;
+    color: #0B132B;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.download-btn:hover {
+    background-color: #f1f5f9;
+    border-color: #5BC0BE;
+}
+
+
+/*
+    # table 
+*/
 .table {
     border-collapse: collapse;
     border: 3px solid black;
 }
 
+/*
+    # table head 
+*/
+.header-cells {
+    width: 90px;
+    height: 50px;
+    background-color: rgba(128, 128, 128, 0.212);
+    border: 3px solid black;
+    font-size: 22px;
+}
+
+.header-cells:first-child {
+    width: 90px;
+}
+
+
+/*
+    # table body 
+*/
 .body-cells {
     position: relative;
     border: 2px solid black;
@@ -50,34 +157,19 @@
 }
 
 
-.demand-head-cells {
-    width: 90px;
-    height: 50px;
-    background-color: rgba(128, 128, 128, 0.212);
-    border: 3px solid black;
-    font-size: 22px;
-}
-
+/*
+    # table bottom (demand cells) 
+*/
 .demand-bottom-cells {
     width: 90px;
     height: 50px;
     border: 2px solid black;
 }
 
-.supply-head-cells {
-    width: 90px;
-    background-color: rgba(128, 128, 128, 0.212);
-    height: 50px;
-    border: 3px solid black;
-    font-size: 22px;
-}
 
-
-.supply-head-cells:first-child {
-    width: 90px;
-}
-
-
+/*
+    # table inputs
+*/
 .table-input {
     width: 80%;
     max-width: 100%;
@@ -91,19 +183,32 @@
     font-size: 23px;
 }
 
+.in-cell-box input {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
 .table-input::-webkit-inner-spin-button,
 .table-input::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
+
 .body-cells,
 .demand-bottom-cells {
     text-align: center;
 }
 
-.in-cell-box input {
-    width: 100%;
-    min-width: 0;
-    text-align: center;
-}
+
+
+
+
+
+
+
+
+
+
+

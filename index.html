@@ -14,24 +14,28 @@
     <a class="github-link" href="https://github.com/mohammad-ziadeh/transportation-problem-table-generator"
         target="_blank">github link</a>
     <div class="size-inputs-container">
-
-        <div>
-            <label style="font-size: 18; font-weight:bold" for="rows">Number of Rows: </label>
+        <div class="input-group">
+            <label class="size-label" for="rows">Number of Rows</label>
             <input class="size-input" id="rows" type="number" min="1">
         </div>
-        <span>*</span>
-        <div>
-            <label style="font-size: 18; font-weight:bold" for="cols">Number of Columns: </label>
+
+        <span class="multiply-symbol">&times;</span>
+
+        <div class="input-group">
+            <label class="size-label" for="cols">Number of Columns</label>
             <input class="size-input" id="cols" type="number" min="1">
         </div>
-        <button onclick="generateMatrix()">
-            generate
-        </button>
 
+        <button class="create-btn" onclick="createMatrix()">
+            Create
+        </button>
     </div>
 
     <table class="table" id="table"></table>
-    <button onclick="downloadTable()" style="margin-top: 100px;">Download</button>
+
+    <button class="download-btn" onclick="downloadTable()">
+        Download
+    </button>
 </body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
 

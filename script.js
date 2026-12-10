@@ -10,7 +10,7 @@ function createTableInput() {
     return input;
 }
 
-function generateMatrix() {
+function createMatrix() {
     table.innerHTML = "";
 
     const rows = Number(number_of_rows_input.value);
@@ -19,26 +19,26 @@ function generateMatrix() {
     const headerRow = table.insertRow(-1);
 
     const topLeftCell = document.createElement("th");
-    topLeftCell.classList.add("supply-head-cells");
+    topLeftCell.classList.add("header-cells");
     headerRow.appendChild(topLeftCell);
 
     for (let h = 0; h < cols; h++) {
         const headerElementCell = document.createElement("th");
-        headerElementCell.classList.add("supply-head-cells");
+        headerElementCell.classList.add("header-cells");
         headerElementCell.textContent = `D${h + 1}`;
         headerRow.appendChild(headerElementCell);
     }
 
     const supplyHeadCell = document.createElement("th");
     supplyHeadCell.textContent = "Supply";
-    supplyHeadCell.classList.add("supply-head-cells");
+    supplyHeadCell.classList.add("header-cells");
     headerRow.appendChild(supplyHeadCell);
 
     for (let r = 0; r < rows; r++) {
         const bodyRow = table.insertRow(-1);
 
         const rowHeadCell = document.createElement("th");
-        rowHeadCell.classList.add("demand-head-cells");
+        rowHeadCell.classList.add("header-cells");
         rowHeadCell.textContent = `S${r + 1}`;
         bodyRow.appendChild(rowHeadCell);
 
@@ -75,7 +75,7 @@ function generateMatrix() {
 
     const demandHeadCell = document.createElement("th");
     demandHeadCell.textContent = "Demand";
-    demandHeadCell.classList.add("demand-head-cells");
+    demandHeadCell.classList.add("header-cells");
     demandRow.appendChild(demandHeadCell);
 
     for (let b = 0; b < cols; b++) {

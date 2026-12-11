@@ -179,7 +179,7 @@
 /*
     # table bottom (demand cells) 
 */
-.demand-bottom-cells {
+.footer-cells {
     width: 90px;
     height: 50px;
     border: 2px solid black;
@@ -216,6 +216,6 @@
 
 
 .body-cells,
-.demand-bottom-cells {
+.footer-cells {
     text-align: center;
 }

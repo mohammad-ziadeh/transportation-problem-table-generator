@@ -118,13 +118,13 @@
 }
 
 .export-img-btn {
-    background-color: #F4A261;
+    background-color: #F7EEE5;
     border: 2px solid #0B132B;
     color: #0B132B;
 }
 
 .export-img-btn:hover {
-    background-color: #E38D47;
+    background-color: #e6ddd5;
     border-color: #0B132B;
 }
 

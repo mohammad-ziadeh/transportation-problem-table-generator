@@ -28,6 +28,19 @@
     color: #0B132B;
 }
 
+
+.btn {
+    margin-top: 32px;
+    height: 40px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
 /*
     # start style for the rows X cols inputs and button
 */
@@ -79,21 +92,14 @@
 }
 
 .create-btn {
-    margin-left: 20px;
-    height: 40px;
-    padding: 0 24px;
     background-color: #5BC0BE;
     border: 2px solid #0B132B;
-    border-radius: 8px;
     color: #0B132B;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
 }
 
 .create-btn:hover {
-    background-color: #48a9a6;
+    background-color: #45a6a4;
+    border-color: #0B132B;
 }
 
 /*
@@ -102,27 +108,35 @@
 
 
 /*
-    # download btn
+    # export btn
 */
-.download-btn {
-    margin-top: 32px;
-    justify-self: center;
-    height: 40px;
-    padding: 0 24px;
-    background-color: #ffffff;
-    border: 2px solid #0B132B;
-    border-radius: 8px;
-    color: #0B132B;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+
+.export-btn-container {
+    display: flex;
+    margin: auto;
+    gap: 20px;
 }
 
-.download-btn:hover {
-    background-color: #f1f5f9;
-    border-color: #5BC0BE;
+.export-img-btn {
+    background-color: #F4A261;
+    border: 2px solid #0B132B;
+    color: #0B132B;
+}
+
+.export-img-btn:hover {
+    background-color: #E38D47;
+    border-color: #0B132B;
+}
+
+.export-pdf-btn {
+    background-color: #1C2541;
+    border: 2px solid #0B132B;
+    color: #FFFFFF;
+}
+
+.export-pdf-btn:hover {
+    background-color: #2E3B62;
+    border-color: #0B132B;
 }
 
 
@@ -158,6 +172,17 @@
     border: 2px solid black;
     width: 120px;
     height: 50px;
+    text-align: start !important;
+    left: 0px;
+}
+
+.body-cells:last-child>input {
+    text-align: center !important;
+}
+
+.body-cells>input {
+    text-align: start !important;
+    margin-left: 10%;
 }
 
 .in-cell-box {
@@ -218,4 +243,22 @@
 .body-cells,
 .footer-cells {
     text-align: center;
+}
+
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #table,
+    #table * {
+        visibility: visible;
+    }
+
+    #table {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
 }

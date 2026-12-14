@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TP Table Generator</title>
 
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/style.css">
 
 </head>
 
@@ -26,7 +26,7 @@
             <input class="size-input" id="cols" type="number" min="1">
         </div>
 
-        <button class="create-btn" onclick="createMatrix()">
+        <button class="btn create-btn" onclick="createTable()">
             Create
         </button>
     </div>
@@ -41,38 +41,22 @@
         <tfoot id="table-footer"></tfoot>
     </table>
 
-    <button class="download-btn" onclick="downloadTable()">
-        Download
-    </button>
+    <div class="export-btn-container">
+        <button class="btn export-img-btn" onclick="exportAsImg()">
+            Export as image
+        </button>
+        <button class="btn export-pdf-btn" onclick="exportAsPdf()">
+            Export as pdf
+        </button>
+    </div>
+
 </body>
+
+<!-- THIRD PARTY FOR EXPORT -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.14.0/html2pdf.bundle.min.js"></script>
 
-<script>
-    async function renderTableBlob() {
-        const tableNode = document.getElementById("table");
-        if (!tableNode || tableNode.rows.length === 0) return null;
-
-        return await htmlToImage.toBlob(tableNode, {
-            pixelRatio: 4,
-            backgroundColor: "#ffffff",
-            style: {
-                margin: "0"
-            }
-        });
-    }
-    async function downloadTable() {
-        const blob = await renderTableBlob();
-        if (!blob) return;
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.download = "transportation-problem-matrix.png";
-        link.href = url;
-        link.click();
-        URL.revokeObjectURL(url);
-    }
-</script>
-
-<script src="./script.js"></script>
+<script src="./js/generate-table.js"></script>
+<script src="./js/export-table.js"></script>
 
 </html>

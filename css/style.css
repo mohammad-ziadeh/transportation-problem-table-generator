@@ -1,6 +1,7 @@
 .body {
     display: grid;
     justify-content: center;
+    justify-items: center;
     font-family: system-ui, sans-serif;
 }
 
@@ -158,6 +159,13 @@
     border: 3px solid black;
     font-size: 22px;
 }
+.supply-header {
+    width: 90px;
+    height: 50px;
+    background-color: rgba(128, 128, 128, 0.212);
+    border: 3px solid black;
+    font-size: 22px;
+}
 
 .header-cells:first-child {
     width: 90px;
@@ -167,7 +175,7 @@
 /*
     # table body 
 */
-.body-cells {
+.cost-cells {
     position: relative;
     border: 2px solid black;
     width: 120px;
@@ -176,13 +184,22 @@
     left: 0px;
 }
 
-.body-cells:last-child>input {
-    text-align: center !important;
-}
-
-.body-cells>input {
+.cost-cells>input {
     text-align: start !important;
     margin-left: 10%;
+}
+
+.supply-cells {
+    position: relative;
+    border: 2px solid black;
+    width: 120px;
+    height: 50px;
+    text-align: start !important;
+    left: 0px;
+}
+
+.supply-cells>input {
+    text-align: center !important;
 }
 
 .in-cell-box {
@@ -240,7 +257,7 @@
 }
 
 
-.body-cells,
+.cost-cells,
 .footer-cells {
     text-align: center;
 }
@@ -261,4 +278,14 @@
         left: 0;
         top: 0;
     }
+}
+
+/* 
+    # Transportation problem styles
+*/
+#error-message {
+    margin: 20px 0 20px 0;
+    color: rgb(184, 0, 0);
+    font-size: 24px;
+    font-weight: bold;
 }

@@ -26,8 +26,15 @@
             <input class="size-input" id="cols" type="number" min="1">
         </div>
 
-        <button class="btn create-btn" onclick="createTable()">
+        <button class="btn create-btn" id="createTableBtn">
             Create
+        </button>
+
+
+        <label for="balanceCheckBox">show dummy rows/cols on balancing</label>
+        <input type="checkbox" name="balance" id="balanceCheckBox">
+        <button class="btn create-btn" id="northWestBtn">
+            LC
         </button>
     </div>
 
@@ -41,6 +48,10 @@
         <tfoot id="table-footer"></tfoot>
     </table>
 
+    <div id="error-message">
+
+    </div>
+
     <div class="export-btn-container">
         <button class="btn export-img-btn" onclick="exportAsImg()">
             Export as image
@@ -52,11 +63,11 @@
 
 </body>
 
-<!-- THIRD PARTY FOR EXPORT -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.14.0/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/15.3.0/math.js"></script>
 
-<script src="./js/generate-table.js"></script>
+<script type="module" src="./js/transportation.js"></script>
 <script src="./js/export-table.js"></script>
 
 </html>

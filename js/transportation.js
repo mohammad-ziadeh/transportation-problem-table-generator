@@ -96,7 +96,7 @@ class TransportationProblem {
     balanceMatrix() {
         this.errorMsgPlace.textContent = "";
         if (!this.isBalanced()) {
-            this.errorMsgPlace.textContent = "The problem is unbalanced (TODO: add dummy col btn)";
+            this.errorMsgPlace.textContent = "The problem is unbalanced";
 
             if (this.suppliesSum > this.demandsSum) {
                 // add col

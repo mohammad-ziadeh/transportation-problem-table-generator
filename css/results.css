@@ -1,0 +1,98 @@
+/* 
+    # Transportation problem styles
+*/
+#error-message {
+    margin: 20px 0 20px 0;
+    color: rgb(184, 0, 0);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+
+.results-card {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 620px;
+    padding: 20px 24px;
+    background-color: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.results-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.results-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0B132B;
+    letter-spacing: 0.2px;
+}
+
+.total-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px;
+    background-color: #F7EEE5;
+    border: 2px solid #0B132B;
+    border-radius: 8px;
+}
+
+.total-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #334155;
+}
+
+#totalSum {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0B132B;
+}
+
+#fullCells:empty::after {
+    content: "Run a method above to see allocated cells.";
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+    text-align: center;
+    padding: 8px 0;
+}
+
+#fullCells ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+#fullCells li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border: 2px solid #5BC0BE;
+    border-left: 4px solid #5BC0BE;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+}

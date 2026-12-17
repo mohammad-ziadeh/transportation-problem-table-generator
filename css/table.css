@@ -1,0 +1,139 @@
+/*
+    # table 
+*/
+.table {
+    border-collapse: collapse;
+    border: 3px solid black;
+}
+
+/*
+    # table head 
+*/
+.header-cells {
+    width: 90px;
+    height: 50px;
+    background-color: rgba(128, 128, 128, 0.212);
+    border: 3px solid black;
+    font-size: 22px;
+}
+
+.supply-header {
+    width: 90px;
+    height: 50px;
+    background-color: rgba(128, 128, 128, 0.212);
+    border: 3px solid black;
+    font-size: 22px;
+}
+
+.header-cells:first-child {
+    width: 90px;
+}
+
+
+/*
+    # table body 
+*/
+.cost-cells {
+    position: relative;
+    border: 2px solid black;
+    width: 120px;
+    height: 50px;
+    text-align: start !important;
+    left: 0px;
+}
+
+.cost-cells>input {
+    text-align: start !important;
+    margin-left: 10%;
+}
+
+.supply-cells {
+    position: relative;
+    border: 2px solid black;
+    width: 120px;
+    height: 50px;
+    text-align: start !important;
+    left: 0px;
+}
+
+.supply-cells>input {
+    text-align: center !important;
+}
+
+.in-cell-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 70%;
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 0px 0px 2px 2px;
+    border-color: black;
+}
+
+
+/*
+    # table bottom (demand cells) 
+*/
+.footer-cells {
+    width: 90px;
+    height: 50px;
+    border: 2px solid black;
+}
+
+
+/*
+    # table inputs
+*/
+.table-input {
+    width: 80%;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    border: none;
+    outline: none;
+    background: transparent;
+    appearance: none;
+    color: black;
+    font-size: 23px;
+}
+
+.in-cell-box input {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.table-input::-webkit-inner-spin-button,
+.table-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+.cost-cells,
+.footer-cells {
+    text-align: center;
+}
+
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #table,
+    #table * {
+        visibility: visible;
+    }
+
+    #table {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+}

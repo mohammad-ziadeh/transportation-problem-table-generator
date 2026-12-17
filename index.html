@@ -7,35 +7,43 @@
     <title>TP Table Generator</title>
 
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/results.css">
+    <link rel="stylesheet" href="./css/table.css">
 
 </head>
 
 <body class="body">
     <a class="github-link" href="https://github.com/mohammad-ziadeh/transportation-problem-table-generator"
         target="_blank">github link</a>
-    <div class="size-inputs-container">
-        <div class="input-group">
-            <label class="size-label" for="rows">Number of Rows</label>
-            <input class="size-input" id="rows" type="number" min="1">
+    <div class="controls-panel">
+        <div class="size-inputs-container">
+            <div class="input-group">
+                <label class="size-label" for="rows">Number of Rows</label>
+                <input class="size-input" id="rows" type="number" min="1" placeholder="Rows">
+            </div>
+
+            <span class="multiply-symbol" aria-hidden="true">&times;</span>
+
+            <div class="input-group">
+                <label class="size-label" for="cols">Number of Columns</label>
+                <input class="size-input" id="cols" type="number" min="1" placeholder="Columns">
+            </div>
+
+            <button class="btn create-btn" id="createTableBtn" type="button">
+                Create
+            </button>
         </div>
 
-        <span class="multiply-symbol">&times;</span>
+        <div class="NWC">
+            <label class="checkbox-label" for="balanceCheckBox">
+                <input type="checkbox" name="balance" id="balanceCheckBox">
+                <span>Show dummy rows/cols on balancing</span>
+            </label>
 
-        <div class="input-group">
-            <label class="size-label" for="cols">Number of Columns</label>
-            <input class="size-input" id="cols" type="number" min="1">
+            <button class="btn" id="northWestBtn" type="button">
+                North-West Corner
+            </button>
         </div>
-
-        <button class="btn create-btn" id="createTableBtn">
-            Create
-        </button>
-
-
-        <label for="balanceCheckBox">show dummy rows/cols on balancing</label>
-        <input type="checkbox" name="balance" id="balanceCheckBox">
-        <button class="btn create-btn" id="northWestBtn">
-            LC
-        </button>
     </div>
 
     <p class="usage-note" id="usage-note" hidden>
@@ -49,7 +57,17 @@
     </table>
 
     <div id="error-message">
+    </div>
 
+    <div class="results-card">
+        <div class="results-header">
+            <h3>Full Cells</h3>
+            <div class="total-badge">
+                <span class="total-label">Total Cost</span>
+                <span id="totalSum">—</span>
+            </div>
+        </div>
+        <div id="fullCells"></div>
     </div>
 
     <div class="export-btn-container">

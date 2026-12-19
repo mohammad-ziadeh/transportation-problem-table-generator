@@ -129,15 +129,42 @@
     border-color: #0B132B;
 }
 
-.NWC {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
+.solver-container {
+    display: grid;
+    grid-template-areas:
+        "constrain constrain btn"
+    ;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
     width: 100%;
     padding-top: 14px;
     border-top: 2px solid #e2e8f0;
+}
+
+.result-constrains {
+    display: grid;
+    gap: 5px;
+    grid-area: constrain;
+    padding: 10px;
+    border: 2px dashed #5BC0BE;
+    border-radius: 8px;
+}
+
+.result-constrains-header {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    padding-left: 5px;
+    color: #2E3B62;
+
+}
+
+.solver-buttons {
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-area: btn;
+
 }
 
 .NWC button {
@@ -150,6 +177,20 @@
 }
 
 .NWC button:hover {
+    background-color: #2E3B62;
+}
+
+.LC button {
+    width: 100%;
+    margin-top: 0;
+    height: 36px;
+    padding: 0 18px;
+    background-color: #1C2541;
+    border: 2px solid #0B132B;
+    color: #ffffff;
+}
+
+.LC button:hover {
     background-color: #2E3B62;
 }
 
@@ -198,7 +239,7 @@
 
 .checkbox-label input[type="checkbox"]:checked {
     background-color: #5BC0BE;
-    border-color: #0B132B;
+    border-color: #45a6a4;
 }
 
 .checkbox-label input[type="checkbox"]:checked::after {
@@ -208,7 +249,7 @@
     top: 0.6px;
     width: 5px;
     height: 10px;
-    border: solid #0B132B;
+    border: solid #ffffff;
     border-width: 0 2.5px 2.5px 0;
     transform: rotate(42deg);
 }
@@ -228,24 +269,13 @@
     gap: 20px;
 }
 
-.export-img-btn {
+.export-btn {
     background-color: #F7EEE5;
     border: 2px solid #0B132B;
     color: #0B132B;
 }
 
-.export-img-btn:hover {
+.export-btn:hover {
     background-color: #e6ddd5;
-    border-color: #0B132B;
-}
-
-.export-pdf-btn {
-    background-color: #1C2541;
-    border: 2px solid #0B132B;
-    color: #FFFFFF;
-}
-
-.export-pdf-btn:hover {
-    background-color: #2E3B62;
     border-color: #0B132B;
 }

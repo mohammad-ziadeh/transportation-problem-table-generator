@@ -34,16 +34,35 @@
             </button>
         </div>
 
-        <div class="NWC">
-            <label class="checkbox-label" for="balanceCheckBox">
-                <input type="checkbox" name="balance" id="balanceCheckBox">
-                <span>Show dummy rows/cols on balancing</span>
-            </label>
+        <div class="solver-container">
+            <div class="result-constrains">
+                <div class="result-constrains-header">Constrains: </div>
+                <label class="checkbox-label" for="balanceCheckBox">
+                    <input type="checkbox" name="balance" id="balanceCheckBox">
+                    <span>Show dummy rows/cols on balancing</span>
+                </label>
+                <!-- <label class="checkbox-label" for="dd">
+                    <input type="checkbox" name="balance" id="dd">
+                    <span>Show dummy rows/cols on balancing</span>
+                </label> -->
+            </div>
+            <div class="solver-buttons">
+                <div class="NWC">
 
-            <button class="btn" id="northWestBtn" type="button">
-                North-West Corner
-            </button>
+                    <button class="btn" id="northWestBtn" type="button">
+                        North-West Corner
+                    </button>
+                </div>
+                <div class="LC">
+
+                    <button class="btn" id="leastCostBtn" type="button">
+                        Least Cost
+                    </button>
+                </div>
+            </div>
+
         </div>
+
     </div>
 
     <p class="usage-note" id="usage-note" hidden>
@@ -59,6 +78,15 @@
     <div id="error-message">
     </div>
 
+    <div class="export-btn-container">
+        <button class="btn export-btn" onclick="exportAsImg()">
+            Export as image
+        </button>
+        <button class="btn export-btn" onclick="exportAsPdf()">
+            Export as pdf
+        </button>
+    </div>
+
     <div class="results-card">
         <div class="results-header">
             <h3>Full Cells</h3>
@@ -70,14 +98,6 @@
         <div id="fullCells"></div>
     </div>
 
-    <div class="export-btn-container">
-        <button class="btn export-img-btn" onclick="exportAsImg()">
-            Export as image
-        </button>
-        <button class="btn export-pdf-btn" onclick="exportAsPdf()">
-            Export as pdf
-        </button>
-    </div>
 
 </body>
 

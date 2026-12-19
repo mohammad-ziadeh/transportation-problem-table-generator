@@ -1,4 +1,4 @@
-﻿# transportation-problem-table-generator
+﻿# Transportation Problem Table (Solver)
  
 ## Live website
 

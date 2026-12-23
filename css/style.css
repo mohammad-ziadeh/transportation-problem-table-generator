@@ -160,27 +160,14 @@
 }
 
 .solver-buttons {
-    display:flex;
+    display: flex;
     flex-direction: column;
     gap: 10px;
     grid-area: btn;
 
 }
 
-.NWC button {
-    margin-top: 0;
-    height: 36px;
-    padding: 0 18px;
-    background-color: #1C2541;
-    border: 2px solid #0B132B;
-    color: #ffffff;
-}
-
-.NWC button:hover {
-    background-color: #2E3B62;
-}
-
-.LC button {
+.solver-buttons button {
     width: 100%;
     margin-top: 0;
     height: 36px;
@@ -190,9 +177,10 @@
     color: #ffffff;
 }
 
-.LC button:hover {
+.solver-buttons button:hover {
     background-color: #2E3B62;
 }
+
 
 .checkbox-label {
     display: inline-flex;

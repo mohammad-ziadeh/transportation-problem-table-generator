@@ -48,15 +48,18 @@
             </div>
             <div class="solver-buttons">
                 <div class="NWC">
-
                     <button class="btn" id="northWestBtn" type="button">
                         North-West Corner
                     </button>
                 </div>
                 <div class="LC">
-
                     <button class="btn" id="leastCostBtn" type="button">
                         Least Cost
+                    </button>
+                </div>
+                <div class="Vogel">
+                    <button class="btn" id="vogelBtn" type="button">
+                        Vogel
                     </button>
                 </div>
             </div>
@@ -90,9 +93,15 @@
     <div class="results-card">
         <div class="results-header">
             <h3>Full Cells</h3>
-            <div class="total-badge">
-                <span class="total-label">Total Cost</span>
-                <span id="totalSum">—</span>
+            <div>
+                <div class="total badge">
+                    <span class="label">Total Cost </span>
+                    <span id="totalSum">—</span>
+                </div>
+                <div class="degeneracy badge">
+                    <span class="label">Degeneracy </span>
+                    <span id="degeneracy">—</span>
+                </div>
             </div>
         </div>
         <div id="fullCells"></div>

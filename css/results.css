@@ -40,7 +40,7 @@
     letter-spacing: 0.2px;
 }
 
-.total-badge {
+.badge {
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -50,7 +50,7 @@
     border-radius: 8px;
 }
 
-.total-label {
+.badge .label {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -59,6 +59,12 @@
 }
 
 #totalSum {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0B132B;
+}
+
+#degeneracy {
     font-size: 16px;
     font-weight: 800;
     color: #0B132B;

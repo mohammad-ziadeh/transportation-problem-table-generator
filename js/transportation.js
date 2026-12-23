@@ -14,6 +14,7 @@ class TransportationProblem {
 
         this.totalDiv = document.getElementById("totalSum");
         this.fullCellsDiv = document.getElementById("fullCells");
+        this.degeneracy = document.getElementById("degeneracy");
 
         this.addDummyRow = false;
         this.addDummyCol = false;
@@ -62,8 +63,8 @@ class TransportationProblem {
             const allocated = Math.min(supVal, demVal);
 
             fullCells.push({
-                row: row,
-                col: col,
+                row: row + 1,
+                col: col + 1,
                 cost: cellCost,
                 allocated: allocated,
             });
@@ -87,7 +88,9 @@ class TransportationProblem {
         }
 
 
-        this.showResult(fullCells);
+
+        const isDegenerate = this.cols + this.rows - 1 !== fullCells.length;
+        this.showResult({ fullCells: fullCells, isDegenerate: isDegenerate });
     }
 
     /**
@@ -122,14 +125,12 @@ class TransportationProblem {
             // if empty checker
             if (minSupIdx === -1 || minDemIdx === -1) break;
 
-            const supVal = supplies[minSupIdx];
-            const demVal = demands[minDemIdx];
 
-            const allocated = Math.min(supVal, demVal);
+            const allocated = Math.min(supplies[minSupIdx], demands[minDemIdx]);
 
             fullCells.push({
-                row: rowIndices[minSupIdx],
-                col: colIndices[minDemIdx],
+                row: rowIndices[minSupIdx] + 1,
+                col: colIndices[minDemIdx] + 1,
                 cost: minVal,
                 allocated: allocated,
             });
@@ -155,20 +156,149 @@ class TransportationProblem {
 
         }
 
-        this.showResult(fullCells);
+        const isDegenerate = this.cols + this.rows - 1 !== fullCells.length;
+        this.showResult({ fullCells: fullCells, isDegenerate: isDegenerate });
     }
 
 
-    showResult(fullCells) {
+    /**
+    * ## Vogel method
+    */
+    vogel() {
+        const matrix = this.balanceMatrix().map((row) => [...row]);
+        const supplies = [...this.supplies];
+        const demands = [...this.demands];
+
+        const fullCells = [];
+
+
+
+        const calcPenalty = (values) => {
+            if (values.length === 0) return -Infinity;
+            if (values.length === 1) return values[0];
+            const sorted = [...values].sort((a, b) => a - b);
+            return sorted[1] - sorted[0];
+        };
+
+        const rowIndices = matrix.map((_, idx) => idx);
+        const colIndices = matrix[0] ? matrix[0].map((_, idx) => idx) : [];
+
+        while (matrix.length > 0 && matrix[0].length > 0) {
+
+            const numRows = matrix.length;
+            const numCols = matrix[0].length;
+
+            const rowPenalties = [];
+            for (let r = 0; r < numRows; r++) {
+                rowPenalties.push(calcPenalty(matrix[r]));
+            }
+
+            const colPenalties = [];
+            for (let c = 0; c < numCols; c++) {
+                const colVals = [];
+                for (let r = 0; r < numRows; r++) {
+                    colVals.push(matrix[r][c]);
+
+                }
+                colPenalties.push(calcPenalty(colVals));
+            }
+
+
+            let biggestRowPenalty = -Infinity;
+            let biggestRowPenaltyIdx = 0;
+            for (let r = 0; r < rowPenalties.length; r++) {
+                if (rowPenalties[r] > biggestRowPenalty) {
+                    biggestRowPenalty = rowPenalties[r];
+                    biggestRowPenaltyIdx = r;
+                }
+            }
+
+            let biggestColPenalty = -Infinity;
+            let biggestColPenaltyIdx = 0;
+            for (let c = 0; c < colPenalties.length; c++) {
+                if (colPenalties[c] > biggestColPenalty) {
+                    biggestColPenalty = colPenalties[c];
+                    biggestColPenaltyIdx = c;
+                }
+            }
+
+
+            let minVal = Infinity;
+            let minSupIdx = -1;
+            let minDemIdx = -1;
+
+            if (biggestRowPenalty >= biggestColPenalty) {
+                for (let c = 0; c < numCols; c++) {
+                    const currentVal = matrix[biggestRowPenaltyIdx][c];
+                    if (currentVal < minVal) {
+                        minVal = currentVal;
+                        minSupIdx = biggestRowPenaltyIdx;
+                        minDemIdx = c;
+                    }
+                }
+            } else {
+                for (let r = 0; r < numRows; r++) {
+                    const currentVal = matrix[r][biggestColPenaltyIdx];
+                    if (currentVal < minVal) {
+                        minVal = currentVal;
+                        minSupIdx = r;
+                        minDemIdx = biggestColPenaltyIdx;
+                    }
+                }
+            }
+
+
+            if (minSupIdx === -1 || minDemIdx === -1) break;
+
+            const allocated = Math.min(supplies[minSupIdx], demands[minDemIdx]);
+
+            fullCells.push({
+                row: rowIndices[minSupIdx] + 1,
+                col: colIndices[minDemIdx] + 1,
+                cost: minVal,
+                allocated: allocated,
+            });
+
+            supplies[minSupIdx] -= allocated;
+            demands[minDemIdx] -= allocated;
+
+            const removeRow = supplies[minSupIdx] === 0;
+            const removeCol = demands[minDemIdx] === 0;
+
+            if (removeRow) {
+                matrix.splice(minSupIdx, 1);
+                supplies.splice(minSupIdx, 1);
+                rowIndices.splice(minSupIdx, 1);
+            }
+            if (removeCol) {
+                matrix.forEach(rowArr => rowArr.splice(minDemIdx, 1));
+                demands.splice(minDemIdx, 1);
+                colIndices.splice(minDemIdx, 1);
+            }
+
+        }
+
+        const isDegenerate = this.cols + this.rows - 1 !== fullCells.length;
+        this.showResult({ fullCells: fullCells, isDegenerate: isDegenerate });
+
+    }
+
+
+    showResult({ fullCells, isDegenerate = false }) {
         let fullCellsSum = 0;
         const listItems = fullCells.map((cell) => {
             fullCellsSum += cell.cost * cell.allocated;
             return `<li>(${cell.row}, ${cell.col}) — Cost: ${cell.cost} &times; Allocated: ${cell.allocated}</li>`;
         });
 
+        if (this.degeneracy) {
+            this.degeneracy.innerText = isDegenerate ? "degenerate" : "non-degenerate";
+        }
+
         if (this.totalDiv) {
             this.totalDiv.textContent = fullCellsSum;
         }
+
         if (this.fullCellsDiv) {
             this.fullCellsDiv.innerHTML = `<ul>${listItems.join("")}</ul>`;
         }
@@ -180,38 +310,42 @@ class TransportationProblem {
 
     balanceMatrix() {
         this.errorMsgPlace.textContent = "";
+        const supSum = this.suppliesSum;
+        const demSum = this.demandsSum;
+        const cols = this.cols;
+        const rows = this.rows;
         if (!this.isBalanced()) {
             this.errorMsgPlace.textContent = "The problem is unbalanced";
 
-            if (this.suppliesSum > this.demandsSum) {
+            if (supSum > demSum) {
                 // add col
                 if (this.showBalancing) {
                     table.addBodyColumn({
                         boxInputVal: 0,
-                        demandVal: this.suppliesSum - this.demandsSum,
-                        headerName: `D${this.cols + 1}`,
+                        demandVal: supSum - demSum,
+                        headerName: `D${cols + 1}`,
                         isDummy: true,
                     });
                     this.sync();
                 } else {
                     // if no to show balancing then add the dummy in the matrix and supplies/demands
-                    this.demands.push(this.suppliesSum - this.demandsSum);
+                    this.demands.push(supSum - demSum);
                     this.addDummyCol = true;
                 }
 
-            } else if (this.suppliesSum < this.demandsSum) {
+            } else if (supSum < demSum) {
                 // add row
                 if (this.showBalancing) {
                     table.addBodyRow({
                         boxInputVal: 0,
-                        supplyVal: this.demandsSum - this.suppliesSum,
-                        headerName: `S${this.rows + 1}`,
+                        supplyVal: demSum - supSum,
+                        headerName: `S${rows + 1}`,
                         isDummy: true,
                     });
                     this.sync();
                 } else {
                     // if no to show balancing then add the dummy in the matrix and supplies/demands
-                    this.supplies.push(this.demandsSum - this.suppliesSum);
+                    this.supplies.push(demSum - supSum);
                     this.addDummyRow = true;
                 }
             }
@@ -243,6 +377,7 @@ class TransportationProblem {
             rows.forEach(arr => {
                 arr.push(0);
             });
+            this.cols++;
         }
         if (this.addDummyRow) {
             // add row of zeros to rows
@@ -251,6 +386,7 @@ class TransportationProblem {
                 dummyRow.push(0);
             }
             rows.push(dummyRow);
+            this.rows++;
         }
 
 
@@ -268,5 +404,10 @@ document.getElementById("northWestBtn").addEventListener("click", () => {
 document.getElementById("leastCostBtn").addEventListener("click", () => {
     const problem = new TransportationProblem();
     problem.leastCost();
+});
+
+document.getElementById("vogelBtn").addEventListener("click", () => {
+    const problem = new TransportationProblem();
+    problem.vogel();
 });
 

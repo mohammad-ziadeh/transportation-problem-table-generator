@@ -142,8 +142,6 @@
 }
 
 .result-constrains {
-    display: grid;
-    gap: 5px;
     grid-area: constrain;
     padding: 10px;
     border: 2px dashed #5BC0BE;
@@ -155,9 +153,11 @@
     font-size: 15px;
     font-weight: 700;
     padding-left: 5px;
+    margin-bottom: 10px;
     color: #2E3B62;
 
 }
+
 
 .solver-buttons {
     display: flex;
@@ -181,8 +181,14 @@
     background-color: #2E3B62;
 }
 
+.result-constrains-body {
+    display: grid;
+    align-items: start;
+    gap: 5px;
+}
 
 .checkbox-label {
+    height: 25px;
     display: inline-flex;
     align-items: center;
     gap: 10px;

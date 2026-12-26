@@ -9,7 +9,11 @@ class TransportationProblem {
 
         this.transportationMatrix = null;
         this.errorMsgPlace = document.getElementById("error-message");
+
+        this.solutionCheckBox = document.getElementById("solutionCheckBox");
         this.balanceCheckBox = document.getElementById("balanceCheckBox");
+
+        this.showSolution = this.solutionCheckBox.checked;
         this.showBalancing = this.balanceCheckBox.checked;
 
         this.totalDiv = document.getElementById("totalSum");
@@ -309,16 +313,19 @@ class TransportationProblem {
 
         console.log(fullCells);
 
+
         this.costCell.forEach((input) => (input.value = ""));
 
-        fullCells.forEach((cell) => {
-            if (cell.row <= table.rows && cell.col <= this.cols) {
-                const index = (cell.row - 1) * this.cols + (cell.col - 1);
-                if (this.costCell[index]) {
-                    this.costCell[index].value = cell.allocated;
+        if (this.showSolution) {
+            fullCells.forEach((cell) => {
+                if (cell.row <= table.rows && cell.col <= this.cols) {
+                    const index = (cell.row - 1) * this.cols + (cell.col - 1);
+                    if (this.costCell[index]) {
+                        this.costCell[index].value = cell.allocated;
+                    }
                 }
-            }
-        });
+            });
+        }
     }
 
 
@@ -330,7 +337,10 @@ class TransportationProblem {
         const cols = this.cols;
         const rows = this.rows;
         if (!this.isBalanced()) {
-            this.errorMsgPlace.textContent = "The problem is unbalanced";
+
+            if (!this.showBalancing) {
+                this.errorMsgPlace.textContent = "The problem is unbalanced, it will be auto balanced for solution";
+            }
 
             if (supSum > demSum) {
                 // add col

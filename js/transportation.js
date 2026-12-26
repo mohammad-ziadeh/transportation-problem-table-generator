@@ -20,6 +20,7 @@ class TransportationProblem {
         this.addDummyCol = false;
 
         this.sync();
+
     }
 
     // syncing the data from DOM on request
@@ -27,6 +28,8 @@ class TransportationProblem {
         const supply = [...document.querySelectorAll(".supply-cells input")];
         const demand = [...document.querySelectorAll(".demand-cells input")];
         const bodyCell = [...document.querySelectorAll(".in-cell-box input")];
+        this.costCell = [...document.querySelectorAll(".cost-cells > input")];
+
 
         this.rows = table.rows;
         this.cols = table.cols;
@@ -34,6 +37,7 @@ class TransportationProblem {
         this.supplies = supply.map((input) => Number(input.value));
         this.demands = demand.map((input) => Number(input.value));
         this.bodyCells = bodyCell.map((input) => Number(input.value));
+
 
         this.suppliesSum = this.supplies.reduce((t, c) => t + c, 0);
         this.demandsSum = this.demands.reduce((t, c) => t + c, 0);
@@ -304,6 +308,17 @@ class TransportationProblem {
         }
 
         console.log(fullCells);
+
+        this.costCell.forEach((input) => (input.value = ""));
+
+        fullCells.forEach((cell) => {
+            if (cell.row <= table.rows && cell.col <= this.cols) {
+                const index = (cell.row - 1) * this.cols + (cell.col - 1);
+                if (this.costCell[index]) {
+                    this.costCell[index].value = cell.allocated;
+                }
+            }
+        });
     }
 
 
